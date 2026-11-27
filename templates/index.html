@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}RoadGuard — Safer streets start here{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> COMMUNITY POWERED · AI ENABLED</span>
+      <h1>Safer roads start<br>with <span>one report.</span></h1>
+      <p>Upload a pothole photo yourself, or start hands-free camera scans from a securely mounted phone. AI and GPS send both kinds of report to local authorities to help make streets safer.</p>
+      <div class="hero-actions"><a class="button button-primary" href="{{ url_for('report_page') }}">Report a pothole <i class="fa-solid fa-arrow-right"></i></a><a class="button button-quiet" href="{{ url_for('report_page') }}#vehicle-camera"><i class="fa-solid fa-video"></i> Vehicle camera</a></div>
+      <div class="trust-note"><span class="avatar-stack"><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i></span><span>Made stronger by <strong>every report</strong></span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image" role="img" aria-label="Road with visible pothole damage">
+        <div class="scan-frame"><span class="scan-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Damage detected · 94%</span><span class="scan-box"></span></div>
+      </div>
+      <div class="floating-card"><span class="float-icon"><i class="fa-solid fa-shield-halved"></i></span><span><strong>Every report matters</strong><small>Putting safer roads on the map</small></span><i class="fa-solid fa-circle-check float-check"></i></div>
+    </div>
+  </div>
+</section>
+<section class="stats-section"><div class="container stats-grid">
+  <article class="stat-card"><span class="stat-icon orange"><i class="fa-solid fa-clipboard-list"></i></span><span class="stat-number" id="stat-total">—</span><span class="stat-label">Community reports</span></article>
+  <article class="stat-card"><span class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></span><span class="stat-number" id="stat-high">—</span><span class="stat-label">High-severity issues</span></article>
+  <article class="stat-card"><span class="stat-icon green"><i class="fa-solid fa-circle-check"></i></span><span class="stat-number" id="stat-fixed">—</span><span class="stat-label">Roads repaired</span></article>
+</div></section>
+<section class="how-section section-pad"><div class="container">
+  <div class="section-heading"><span class="eyebrow">SIMPLE. SMART. COMMUNITY-LED.</span><h2>From rough roads to <span>real action</span></h2><p>Three simple steps can make every journey a little smoother.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><span class="step-number">01</span><span class="step-icon"><i class="fa-solid fa-camera"></i></span><h3>Snap or scan</h3><p>Upload a road photo yourself, or start periodic camera scans from a securely mounted phone.</p></article>
+    <article class="step-card"><span class="step-number">02</span><span class="step-icon"><i class="fa-solid fa-microchip"></i></span><h3>AI spots the damage</h3><p>Our detection system checks the photo, estimates severity, and adds the report to the map.</p></article>
+    <article class="step-card"><span class="step-number">03</span><span class="step-icon"><i class="fa-solid fa-person-digging"></i></span><h3>Authorities take action</h3><p>Local teams review and update repairs, while you keep track of progress with your report ID.</p></article>
+  </div>
+  <div class="bottom-cta"><div><h3>Know a road that needs attention?</h3><p>Your report could help prevent an accident.</p></div><a href="{{ url_for('report_page') }}" class="button button-primary">Make a report <i class="fa-solid fa-arrow-right"></i></a></div>
+</div></section>
+{% endblock %}

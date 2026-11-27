@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Authority dashboard — RoadGuard{% endblock %}
+{% block content %}
+<section class="dashboard-page container">
+  <div class="dashboard-heading"><div><span class="eyebrow">ROADGUARD AUTHORITY PORTAL</span><h1>Road damage overview</h1><p>Review reports, prioritize repairs, and keep the community updated.</p><p class="notification-status" id="notification-status" role="status">Checking email alert configuration…</p></div><div class="dashboard-actions"><button class="button button-outline" id="export-csv"><i class="fa-solid fa-download"></i> Export CSV</button><button class="button button-quiet" id="logout-button">Sign out</button></div></div>
+  <div class="dashboard-stats" id="dashboard-stats"></div>
+  <section class="dashboard-panel map-panel"><div class="panel-heading"><div><h2>Damage map</h2><p>Explore reports across Erode and Perundurai.</p></div><label class="toggle-label"><input type="checkbox" id="heat-toggle"><span class="toggle-switch"></span> Heatmap</label></div><div id="dashboard-map" class="dashboard-map"></div><div class="map-legend"><span><i class="legend-dot high"></i>High</span><span><i class="legend-dot medium"></i>Medium</span><span><i class="legend-dot low"></i>Low</span><span><i class="legend-dot fixed"></i>Fixed</span></div></section>
+  <section class="chart-grid">
+    <article class="dashboard-panel chart-card"><h2>Severity distribution</h2><div class="chart-holder"><canvas id="severity-chart" aria-label="Severity distribution chart"></canvas></div></article>
+    <article class="dashboard-panel chart-card"><h2>Reports over time</h2><div class="chart-holder"><canvas id="daily-chart" aria-label="Reports over time chart"></canvas></div></article>
+    <article class="dashboard-panel chart-card"><h2>Status breakdown</h2><div class="chart-holder"><canvas id="status-chart" aria-label="Status breakdown chart"></canvas></div></article>
+  </section>
+  <section class="dashboard-panel table-panel">
+    <div class="panel-heading"><div><h2>Community reports</h2><p id="report-count">All reported road damage</p></div><label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input id="table-search" type="search" placeholder="Search reports"></label></div>
+    <div class="filter-row"><label>Severity<select id="filter-severity"><option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option></select></label><label>Status<select id="filter-status"><option value="">All statuses</option><option>Reported</option><option>Under Review</option><option>In Progress</option><option>Fixed</option></select></label><label>From<input id="filter-start" type="date"></label><label>To<input id="filter-end" type="date"></label><button class="button button-outline button-small" id="clear-filters">Clear filters</button></div>
+    <div class="table-scroll"><table class="reports-table"><thead><tr><th><button data-sort="report_code">Report ID <i class="fa-solid fa-sort"></i></button></th><th><button data-sort="area_name">Road / area <i class="fa-solid fa-sort"></i></button></th><th><button data-sort="severity">Severity <i class="fa-solid fa-sort"></i></button></th><th><button data-sort="priority_score">Priority <i class="fa-solid fa-sort"></i></button></th><th><button data-sort="created_at">Date <i class="fa-solid fa-sort"></i></button></th><th>Status</th></tr></thead><tbody id="reports-body"></tbody></table></div>
+    <div id="dashboard-message" class="dashboard-message" hidden></div>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>{% block title %}RoadGuard — Safer streets start here{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark"><i class="fa-solid fa-road"></i></span>Road<span>Guard</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}" data-en="Home" data-ta="முகப்பு">Home</a>
+        <a href="{{ url_for('report_page') }}" data-en="Report damage" data-ta="சேதத்தைப் புகாரளி">Report damage</a>
+        <a href="{{ url_for('track_page') }}" data-en="Track report" data-ta="புகாரைக் கண்காணி">Track report</a>
+        <a class="nav-admin" href="{{ url_for('dashboard_page') }}">Authority portal <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <button class="language-toggle" type="button" aria-label="Switch language">தமிழ்</button>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fa-regular fa-moon"></i></button>
+      </div>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand brand-light" href="{{ url_for('home') }}"><span class="brand-mark"><i class="fa-solid fa-road"></i></span>Road<span>Guard</span></a>
+      <p>Better roads begin with a report. Built for safer journeys across Tamil Nadu.</p>
+      <span>© 2026 RoadGuard · Community-powered road care</span>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

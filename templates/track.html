@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Track a report — RoadGuard{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">YOUR REPORT, YOUR IMPACT</span><h1>Track a report</h1><p>Enter your RoadGuard ID to see the latest repair progress.</p></div></section>
+<section class="container track-section">
+  <form id="track-form" class="track-search"><label for="report-code">Report ID</label><div class="search-row"><input id="report-code" type="text" placeholder="e.g. RG-A1B2C3D4" required><button class="button button-primary" type="submit">Find report <i class="fa-solid fa-arrow-right"></i></button></div><p class="muted">Your ID is shown after you submit a report.</p></form>
+  <div id="track-error" class="form-alert error" role="alert" hidden></div>
+  <div id="track-result" class="track-result" hidden></div>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const code = new URLSearchParams(location.search).get("report") || sessionStorage.getItem("roadguard-track-code");
+  if (code) {
+    document.querySelector("#report-code").value = code;
+    sessionStorage.removeItem("roadguard-track-code");
+    document.querySelector("#track-form").requestSubmit();
+  }
+});
+</script>{% endblock %}

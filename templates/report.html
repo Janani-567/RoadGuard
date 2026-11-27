@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Report road damage — RoadGuard{% endblock %}
+{% block content %}
+<section class="page-hero compact"><div class="container"><span class="eyebrow">HELP MAKE YOUR STREETS SAFER</span><h1>Report road damage</h1><p>Share a photo and location. It only takes a minute to make a difference.</p></div></section>
+<section class="container form-layout">
+  <form id="report-form" class="form-card">
+    <div class="form-section-title"><span class="form-step">1</span><div><h2>Show us the damage</h2><p>A clear photo helps us assess the issue.</p></div></div>
+    <label class="upload-zone" id="upload-zone" for="image-input">
+      <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" required>
+      <span class="upload-placeholder"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Tap to upload or take a photo</strong><small>JPG, PNG or WEBP · Max 10 MB</small></span>
+      <img id="image-preview" alt="Preview of selected road damage photo" hidden>
+      <button class="remove-image" type="button" id="remove-image" aria-label="Remove image" hidden><i class="fa-solid fa-xmark"></i></button>
+    </label>
+    <div class="form-section-title"><span class="form-step">2</span><div><h2>Pin the location</h2><p>Use your current location or click the map.</p></div></div>
+    <div class="location-actions"><button class="button button-outline" type="button" id="locate-me"><i class="fa-solid fa-location-crosshairs"></i> Detect my location</button><span id="location-message" class="muted">Or tap the map to place a pin</span></div>
+    <div id="report-map" class="report-map" aria-label="Map for choosing report location"></div>
+    <div class="form-grid">
+      <label>Latitude<input name="latitude" id="latitude" type="number" step="any" placeholder="11.3410" required></label>
+      <label>Longitude<input name="longitude" id="longitude" type="number" step="any" placeholder="77.7172" required></label>
+      <label class="full-width">Road / area name<input name="area_name" type="text" maxlength="160" placeholder="e.g. Perundurai Main Road" required></label>
+      <label class="full-width">What should we know?<textarea name="description" rows="3" maxlength="2000" placeholder="Describe the damage or nearby landmarks (optional)"></textarea></label>
+    </div>
+    <div class="form-section-title reporter-title"><span class="form-step"><i class="fa-regular fa-user"></i></span><div><h2>Your details <span class="optional">optional</span></h2><p>Help authorities follow up if needed.</p></div></div>
+    <div class="form-grid"><label>Your name<input name="reporter_name" maxlength="120" placeholder="Name"></label><label>Phone number<input name="reporter_phone" maxlength="40" type="tel" placeholder="+91"></label></div>
+    <div id="form-error" class="form-alert error" role="alert" hidden></div>
+    <button class="button button-primary submit-report" type="submit"><span class="button-label">Analyze &amp; submit report</span><span class="button-loading" hidden><i class="fa-solid fa-spinner fa-spin"></i> Analyzing your photo…</span><i class="fa-solid fa-arrow-right"></i></button>
+    <p class="privacy-note"><i class="fa-solid fa-lock"></i> Your contact details are only shared with the road authority.</p>
+  </form>
+  <aside class="side-note"><div class="side-note-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>A helpful photo goes a long way</h3><p>Capture the pothole clearly in daylight. Include a little of the surrounding road to help the repair team find it.</p><ul><li><i class="fa-solid fa-check"></i> Show the full damaged area</li><li><i class="fa-solid fa-check"></i> Keep a safe distance from traffic</li><li><i class="fa-solid fa-check"></i> Pin the exact location</li></ul></aside>
+</section>
+<section class="container vehicle-panel" id="vehicle-camera" aria-labelledby="vehicle-camera-title">
+  <div class="vehicle-panel-heading">
+    <span class="vehicle-icon"><i class="fa-solid fa-video"></i></span>
+    <div><span class="eyebrow">HANDS-FREE REPORTING</span><h2 id="vehicle-camera-title">Vehicle camera mode</h2><p>Securely mount your phone before a trip, then start automatic road scans. Captures use your live GPS and go through the same AI and report system.</p></div>
+  </div>
+  <div class="vehicle-safety"><i class="fa-solid fa-triangle-exclamation"></i><span>Set up the mount and start scanning while parked. Never handle or interact with your phone while driving. Video stays on this device; only a still frame is uploaded every 30 seconds while scanning is on.</span></div>
+  <div class="vehicle-camera-layout">
+    <div class="vehicle-preview-wrap"><video id="vehicle-preview" autoplay muted playsinline aria-label="Live vehicle camera preview"></video><div class="camera-placeholder" id="camera-placeholder"><i class="fa-solid fa-camera"></i><span>Camera is off</span></div><span class="live-indicator" id="live-indicator" hidden><i></i> LIVE</span></div>
+    <div class="vehicle-controls">
+      <label>Road / area name (optional)<input id="vehicle-area-name" type="text" maxlength="160" placeholder="e.g. Perundurai Main Road"></label>
+      <div class="vehicle-gps"><i class="fa-solid fa-location-dot"></i><span id="vehicle-location">GPS location required to start</span></div>
+      <div class="vehicle-actions"><button class="button button-primary" type="button" id="start-vehicle-scan"><i class="fa-solid fa-play"></i> Start automatic scan</button><button class="button button-outline" type="button" id="stop-vehicle-scan" hidden><i class="fa-solid fa-stop"></i> Stop scan</button></div>
+      <p id="vehicle-scan-status" class="vehicle-scan-status" role="status" aria-live="polite">Camera and location are requested only after you start scanning.</p>
+      <p class="vehicle-capture-count"><i class="fa-solid fa-images"></i> Frames submitted: <strong id="vehicle-capture-count">0</strong></p>
+    </div>
+  </div>
+</section>
+<section class="container result-wrap" id="report-result" hidden></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/report.js') }}"></script>{% endblock %}

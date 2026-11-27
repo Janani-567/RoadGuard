@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Authority sign in — RoadGuard{% endblock %}
+{% block content %}
+<section class="login-page container"><form id="login-form" class="login-card">
+  <span class="login-icon"><i class="fa-solid fa-shield-halved"></i></span><span class="eyebrow">ROADGUARD AUTHORITY PORTAL</span><h1>Welcome back</h1><p>Sign in to manage community road reports.</p>
+  <label>Username<input name="username" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <div id="login-error" class="form-alert error" role="alert" hidden></div>
+  <button class="button button-primary" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+  <span class="login-help">Local demo credentials are listed in the README.</span>
+</form></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

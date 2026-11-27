@@ -1,0 +1,48 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python testing and logs
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Database files (local data)
+*.db
+*.sqlite
+*.sqlite3
+
+# Model files (large trained models)
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Node dependencies (if any)
+node_modules/
+
+# Temporary files
+*.tmp
+*.bak
